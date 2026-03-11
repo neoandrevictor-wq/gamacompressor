@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gama Compressor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #141414;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #222;
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 650px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h1 { color: #28a745; margin-top: 0; }
+        .bookmarklet {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 4px;
+            margin: 25px 0;
+            cursor: grab;
+            transition: transform 0.2s;
+        }
+        .bookmarklet:hover {
+            transform: scale(1.05);
+            background-color: #218838;
+        }
+        .instructions {
+            text-align: left;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎛️ Gama Compressor</h1>
+        <p>Arraste o botão verde abaixo para a sua <strong>Barra de Favoritos</strong>.</p>
+        
+        <!-- Bookmarklet que injeta o Node de Compressão -->
+        <a class="bookmarklet" href="javascript:(function(){const v=document.querySelector('video');if(!v){alert('Nenhum vídeo encontrado. Dê play na Netflix primeiro!');return;}if(v.dataset.compressed){alert('O Compressor já está ativo neste vídeo!');return;}try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const src=ctx.createMediaElementSource(v);const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-40;cmp.knee.value=30;cmp.ratio.value=12;cmp.attack.value=0.003;cmp.release.value=0.25;const g=ctx.createGain();g.gain.value=3.0;src.connect(cmp);cmp.connect(g);g.connect(ctx.destination);v.dataset.compressed='true';const m=document.createElement('div');m.innerText='🎧 Compressor Ativado! Volume estabilizado (Vozes altas, explosões baixas).';m.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#28a745;color:#fff;padding:15px;z-index:999999;font-weight:bold;border-radius:5px;font-family:sans-serif;box-shadow:0 4px 10px rgba(0,0,0,0.5);';document.body.appendChild(m);setTimeout(()=>m.remove(),5000);if(ctx.state==='suspended')ctx.resume();}catch(e){alert('Erro ao injetar áudio. O DRM do navegador pode estar bloqueando a interceptação: '+e.message);}})();" title="Arraste-me para a barra de favoritos">
+            Gama Compressor
+        </a>
+
+        <div class="instructions">
+            <strong>Como funciona e como usar:</strong>
+            <ol>
+                <li>Dê play no filme/série na Netflix.</li>
+                <li>Clique no favorito <strong>"Gama Compressor"</strong>.</li>
+                <li>Uma mensagem verde aparecerá confirmando a ativação.</li>
+            </ol>
+            <br>
+            <em>Detalhes técnicos inseridos no código:</em>
+            <ul>
+                <li><strong>Threshold: -40dB</strong> (Captura até os sussurros mais baixos).</li>
+                <li><strong>Ratio: 12</strong> (Achata fortemente a diferença entre som baixo e alto).</li>
+                <li><strong>Gain: 3.0</strong> (Como a compressão diminui o volume geral, injetamos um ganho de 3x para compensar e deixar tudo em um volume confortável).</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
